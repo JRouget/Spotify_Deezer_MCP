@@ -1,0 +1,1 @@
+For now, to use the Server you'll need to copy paste all your song from deezer to a public playlist for the agent to be able to see it.
