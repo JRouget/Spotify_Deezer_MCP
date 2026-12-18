@@ -1,9 +1,9 @@
 import http from "node:http";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { z } from "zod";
 import { getAuthUrl, exchangeCodeForTokens } from "./module/auth/spotifyAuth.js";
 import { registerGetProfile } from "./tools/getProfile.js";
+import { registerGetLovedTracks } from "./tools/getPlaylistsD.js";
 
 try {
     process.loadEnvFile();
@@ -17,6 +17,7 @@ export function createServer() {
         version: "1.0.0"
     });
     registerGetProfile(server);
+    registerGetLovedTracks(server);
     return server;
 }
 

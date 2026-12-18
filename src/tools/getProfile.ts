@@ -20,7 +20,7 @@ export function registerGetProfile(server: McpServer) {
                     [
                         {
                             type: "text",
-                            text: JSON.stringify(profile)
+                            text: JSON.stringify(profile, null, 2)
                         }
                     ]   
                 };
