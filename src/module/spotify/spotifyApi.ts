@@ -1,11 +1,11 @@
 import { getRefreshedAccessToken } from "../auth/spotifyAuth.js"
 
-async function getProfile() {
+export async function getProfile() {
     const token = await getRefreshedAccessToken();
 
     const response = await fetch("https://api.spotify.com/v1/me", {
         headers: {
-            "Authorization": `Bearer${token}`
+            "Authorization": `Bearer ${token}`
         }
     });
 
@@ -16,5 +16,5 @@ async function getProfile() {
 
     const data = await response.json();
 
-    return data.user;
+    return data;
 };
